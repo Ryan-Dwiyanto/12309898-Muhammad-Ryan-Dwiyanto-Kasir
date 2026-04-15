@@ -1,1 +1,0 @@
-# TODO: Create islogin and isnotlogin middleware\n\n- [x] 1. Confirm plan with user\n- [ ] 2. Edit app/Http/Middleware/IsNotLogin.php to add redirect logic for logged-in users\n- [ ] 3. Verify middleware works (test login/logout redirects)\n- [ ] 4. Mark complete and suggest protecting other routes\n\nCurrent status: Plan approved, starting edits.

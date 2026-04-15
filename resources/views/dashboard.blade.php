@@ -14,7 +14,7 @@
         <div class="col-md-4">
         <div class="card p-3 shadow-sm">
             <h6>Total Pembelian</h6>
-            <h3>{{ \App\Models\Pembelian::count() }}</h3>
+            <h3>{{ \App\Models\Order::count() }}</h3>
         </div>
     </div>
 

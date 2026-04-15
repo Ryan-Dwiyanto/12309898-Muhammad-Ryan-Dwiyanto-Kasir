@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Produk extends Model
 {
@@ -21,9 +20,9 @@ class Produk extends Model
         'harga' => 'decimal:2',
     ];
 
-    public function pembelianDetails()
+    public function detailOrders()
     {
-        return $this->hasMany(PembelianDetail::class);
+        return $this->hasMany(DetailOrder::class, 'produk_id');
     }
 
     public function getHargaRupiahAttribute()

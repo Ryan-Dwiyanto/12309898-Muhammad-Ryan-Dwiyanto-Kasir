@@ -17,6 +17,11 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function orders()
+    {
+        return $this->hasMany(Order::class, 'employee_id');
+    }
+
     /**
      * Get the attributes that should be cast.
      *

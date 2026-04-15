@@ -12,9 +12,12 @@
                 <h4 class="mb-0">Produk</h4>
             </div>
 
+            @if (Auth::user()->role == "admin")
             <a href="{{ route('produk.create') }}" class="btn btn-primary">
                 Tambah Produk
             </a>
+            @endif
+
         </div>
 
         <!-- Table -->
@@ -26,7 +29,9 @@
                         <th>Produk</th>
                         <th>Harga</th>
                         <th>Stok</th>
+                        @if (Auth::user()->role == "admin")
                         <th class="text-end">Aksi</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -45,6 +50,7 @@
                                 {{ $produk->stok }}
                             </span>
                         </td>
+                        @if (Auth::user()->role == "admin")
                         <td class="text-end">
                             <button class="btn btn-sm btn-warning update-stok" data-id="{{ $produk->id }}" data-nama="{{ $produk->nama }}" data-stok="{{ $produk->stok }}">
                                 Update Stok
@@ -56,6 +62,7 @@
                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                             </form>
                         </td>
+                        @endif
                     </tr>
                     @empty
                     <tr>

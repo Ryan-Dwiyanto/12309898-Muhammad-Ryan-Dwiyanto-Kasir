@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Produk;
-use Illuminate\Validation\Rule;
 
 class ProdukController extends Controller
 {

@@ -67,20 +67,20 @@
     <!-- Menu -->
     <nav class="nav flex-column">
 
-        <a href="dashboard">
+        <a href="{{ route('dashboard') }}">
             <i class="bi bi-speedometer2 me-2"></i> Dashboard
         </a>
 
-        <a href="produk">
+        <a href="{{ route('produk.index') }}">
             <i class="bi bi-box-seam me-2"></i> Produk
         </a>
 
-        <a href="pembelian">
-            <i class="bi bi-cart me-2"></i> Pembelian
+        <a href="{{ route('penjualan.index') }}">
+            <i class="bi bi-receipt me-2"></i> Penjualan
         </a>
 
         @if (Auth::user()->role == "admin")
-            <a href="user">
+            <a href="{{ route('user.index') }}">
                 <i class="bi bi-people me-2"></i> User
             </a>
         @endif
@@ -95,14 +95,12 @@
     <!-- Topbar -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="mb-0">@yield('title')</h4>
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <span class="me-3">Halo, {{Auth::user()->role}}</span>
-        <form action="{{ route('logout') }}" method="post">
+        <div class="d-flex align-items-center gap-3">
+            <span>Halo, {{ Auth::user()->role }}</span>
+            <form action="{{ route('logout') }}" method="post" class="mb-0">
                 @csrf
                 <button type="submit" class="btn btn-sm btn-outline-danger">Logout</button>
             </form>
-
         </div>
     </div>
     @yield('content')
